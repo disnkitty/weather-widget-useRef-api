@@ -1,0 +1,46 @@
+import { useState } from "react";
+import WeatherCard from './WeatherCard.jsx'
+
+function App  (){
+  return (
+   <div className="app">
+   <WeatherCard />
+   </div>
+  )
+}
+export default App;function WeatherCard() {
+  return (
+    <div className="weather-card">
+      <div className="wether-card__content">
+        <div className="weather-card__title">Weather Widget</div>
+        <WeatherCardInput />
+
+        <WeatherCardDetails />
+      </div>
+    </div>
+  );
+}
+
+export default WeatherCard;
+function WeatherCardDetails() {
+  return (
+    <div className="weather-card__details">
+      <div className="wether-card__city"></div>
+      <div className="weather-card__icon"></div>
+      <div className="weather-card__temperature"></div>
+      <div className="weather-card__word"></div>
+      <div className="weather-card__specifics"></div>
+    </div>
+  );
+}
+
+export default WeatherCardDetails;
+function WeatherCardInput() {
+  return (
+    <div className="weather-card__input">
+      <input type="text" placeholder="Enter the city name"></input>
+    </div>
+  );
+}
+
+export default WeatherCardInput;
