@@ -12,16 +12,40 @@ function App() {
   const [error, setError] = useState(null);
   const KEY = 'bac4e80b2ad142569ba194933262603';
   const [loading, setLoading] = useState(false);
+  const [coords, setCoords] = useState(null)
 
-  useEffect(() => {
-    
-    setLoading(true);
-    
-    async function getData() {
+const query = city.trim() ? city : coords ? `${coords.latitude},${coords.longitude}` : ''
+
+
+useEffect(()=>{
+if(!navigator.geolocation){
+ setError('Your browser not support geolocation')
+return}
+
+navigator.geolocation.getCurrentPosition((position)=>{
+const { latitude, longitude } = position.coords;
+setCoords({ latitude, longitude });
+
+},(error)=>{ 
+  console.error(error.message)
+  setError('Failed to get ypur location')
+})
+
+} , [])
+
+
+useEffect(()=>{async function getData() {
+ if (!city.trim() && !coords){
+    setWeatherData(null)
+    setError(null)
+    return
+  }
+   setLoading(true);
       try {
+         setLoading(true);
         setError(null);
         const res = await fetch(
-          `https://api.weatherapi.com/v1/current.json?key=${KEY}&q=${city}`,
+          `https://api.weatherapi.com/v1/current.json?key=${KEY}&q=${query}`,
         );
         console.log(res);
         if (res.error) {
@@ -41,8 +65,16 @@ function App() {
         setLoading(false);
       }
     }
-    getData();
-  }, [city]);
+ getData();
+},[city, coords])
+
+
+
+   
+    
+    
+    
+
 
 function Loading() {
   return (<p>Loading...</p>)
